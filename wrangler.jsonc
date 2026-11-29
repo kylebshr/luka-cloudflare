@@ -22,7 +22,10 @@
       "persist": true,
       "destinations": ["grafana-logs"]
     },
-    "traces": { "enabled": true, "head_sampling_rate": 1, "persist": true, "destinations": ["grafana-traces"] }
+    // Traces are sampled: a traced invocation is about 1.5 KB per span, mostly automatic
+    // storage spans, and every invocation at full rollout is about 170 GB a month against
+    // Grafana Cloud's 50 GB free allowance. 5% is under 10 GB. Logs stay complete.
+    "traces": { "enabled": true, "head_sampling_rate": 0.05, "persist": true, "destinations": ["grafana-traces"] }
   },
   "durable_objects": {
     "bindings": [

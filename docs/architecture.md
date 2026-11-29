@@ -163,8 +163,10 @@ failure to re-arm is thrown, so the runtime's alarm retry takes over.
 Every event is one structured log line, `console.<level>({ ...attributes, event })`, with
 a human-readable `message` where one helps. Each occurrence logs exactly once; there are
 no separate plain-text lines. Workers Logs indexes every field, and Workers Observability
-keeps logs and automatic traces (`observability` in `wrangler.jsonc`, full sampling,
-persisted) and exports both over OpenTelemetry to Grafana Cloud. A destination is
+keeps logs and automatic traces (`observability` in `wrangler.jsonc`, persisted) and
+exports both over OpenTelemetry to Grafana Cloud. Every log line is kept; traces are
+sampled at 5% of invocations to stay inside Grafana Cloud's free trace allowance, so most
+log lines have no trace to open. A destination is
 created in the Cloudflare dashboard, where it holds the OTLP endpoint and credentials, and
 its name is listed under `observability.logs.destinations` (`grafana-logs`) or
 `observability.traces.destinations` (`grafana-traces`). The Worker itself has no exporter
